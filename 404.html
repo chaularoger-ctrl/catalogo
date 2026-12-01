@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>e-PANTHER — Catalogo BFT Burzoni</title>
+<meta name="theme-color" content="#17181A">
+<!-- Il catalogo si e' spostato. Questa pagina sta al posto di index.html,
+     bft-catalogo-interattivo.html e 404.html (sono lo stesso file): qualunque
+     indirizzo vecchio, «.../catalogo/<resto>?...#...», va a «NUOVO/<resto>?...#...».
+     - la home e l'app (bft-catalogo-interattivo.html) vanno alla home nuova;
+     - il pezzo dopo il # (#/it/p/<codice>, quello dei QR e delle mail) si porta
+       dietro: il portale lo trasforma da solo nel suo percorso;
+     - manuali/, file/, icons/, img/ hanno lo stesso percorso anche nel portale.
+     Non si modifica qui: la sorgente e' portale/pubblica/redirect-github-pages/
+     nel repository e-panther. -->
+<script>
+(function () {
+  var NUOVO = 'https://e-panther.bftburzoni.com';
+  var p = location.pathname;
+  var i = p.indexOf('/catalogo/');
+  var resto = i >= 0 ? p.slice(i + 10) : p.replace(/^\/+/, '');
+  if (/^(index\.html|bft-catalogo-interattivo\.html)?$/i.test(resto)) resto = '';
+  var dove = NUOVO + '/' + resto + location.search + location.hash;
+  try { location.replace(dove); } catch (e) { location.href = dove; }
+  document.addEventListener('DOMContentLoaded', function () {
+    var a = document.getElementById('vai');
+    if (a) a.href = dove;
+  });
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://e-panther.bftburzoni.com/"></noscript>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
+         box-sizing: border-box; text-align: center; line-height: 1.5;
+         font-family: system-ui, sans-serif; background: #FAFAFB; color: #17181A; }
+  @media (prefers-color-scheme: dark) { body { background: #17181A; color: #FAFAFB; } }
+  a { color: inherit; font-weight: 600; }
+  p { margin: .4em 0; }
+</style>
+</head>
+<body>
+<main>
+  <p>Il catalogo e-PANTHER si è spostato. · The e-PANTHER catalog has moved. · Der e-PANTHER-Katalog ist umgezogen.</p>
+  <p><a id="vai" href="https://e-panther.bftburzoni.com/">e-panther.bftburzoni.com</a></p>
+</main>
+</body>
+</html>
